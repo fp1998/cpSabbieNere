@@ -1,0 +1,17 @@
+<div class="house-card" *ngIf="selectedHouse">
+  <header>
+    <h2>Residenza: {{ selectedHouse.address }}</h2>
+    <small>Coordinate: ({{ selectedHouse.x }}, {{ selectedHouse.y }})</small>
+  </header>
+
+  <section class="assets-list">
+    <h3>Servizi più vicini:</h3>
+    <ul>
+      <li *ngFor="let asset of getClosestAssets(selectedHouse.x, selectedHouse.y, 'FOOD', 3)">
+        <span class="badge">{{ asset.assetType }}</span>
+        <strong>{{ asset.name }}</strong>
+        <p>{{ asset.address }}</p>
+      </li>
+    </ul>
+  </section>
+</div>

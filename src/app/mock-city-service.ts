@@ -6,22 +6,20 @@ import { Observable, of } from 'rxjs';
   providedIn: 'root',
 })
 export class MockCityService {
-  
-    city:City = new City
-    (
-        1,
-        "Villasanta",
-        [{id:1, x:5, y:5, address:'Via dei Tigli 10', capacity:200}],
-        [
-            {id:1, x:4, y:5, name:'Bar Sport', address:'Via dei Tigli 1', assetType:'FOOD'},
-            {id:2, x:4, y:3, name:'Bar Carino', address:'Via dei Gatti 1', assetType:'FOOD'},
-        ]
-    );
+  // Dati configurati per corrispondere all'output richiesto
+  city: City = new City(
+    1,
+    "Villasanta",
+    [{ id: 5, x: 5, y: 5, address: 'Via dei Tigli 1', capacity: 200 }],
+    [
+      { id: 1, x: 4, y: 5, name: 'Bar Sport', address: 'Via dei Tigli 1', assetType: 'FOOD' },
+      { id: 3, x: 10, y: 10, name: 'Public Gym', address: 'Via Sport 2', assetType: 'FUN' },
+      { id: 5, x: 2, y: 2, name: 'Stazione F.S', address: 'Piazza Stazione', assetType: 'TRANSPORT' },
+      { id: 6, x: 6, y: 6, name: 'Farmacia1', address: 'Via Roma 5', assetType: 'MEDICINE' }
+    ]
+  );
 
-    // observable di prova. qualunque id passo mi darà Villasanta
-    getCity(id:number):Observable<City>{
-        return of(this.city)
-    }
-
-
+  getCity(id: number): Observable<City> {
+    return of(this.city);
+  }
 }
