@@ -8,6 +8,8 @@ export interface House{
 
 export interface Asset{
     id?:number;
+    name:string;
+    address:string;
     assetType:'FOOD' | 'MEDICINE' | 'CLINIC' | 'SECURITY' | 'EDUCATION' | 'FUN' | 'TRANSPORT';
     x:number;
     y:number;
